@@ -3,6 +3,8 @@
 Backtest a moving-average crossover strategy on crypto markets, with a Rust engine,
 a Next.js dashboard and on-chain reference prices from Chainlink.
 
+**Live demo: https://sma-backtester.vercel.app** (API: https://sma-backtest-api.vercel.app/api/health)
+
 ![stack](https://img.shields.io/badge/Rust-axum-orange) ![stack](https://img.shields.io/badge/TypeScript-Next.js%20%2B%20React-blue) ![stack](https://img.shields.io/badge/Web3-viem%20%2B%20wagmi-purple)
 
 ![Dashboard](docs/screenshots/hero.png)
@@ -61,8 +63,10 @@ Tests: `cd backend && cargo test`
 
 ## Deploy
 
-- **Frontend**: Vercel (root directory `frontend`, env `NEXT_PUBLIC_API_URL`).
-- **Backend**: any container host, using `backend/Dockerfile`.
+Both parts run on Vercel, in the Paris region (`cdg1`, set in each `vercel.json`):
+
+- **Backend**: the unchanged axum server, deployed with Vercel's Rust runtime in standalone mode (it listens on `PORT`, no Vercel-specific code). `cd backend && vercel deploy --prod`. `backend/Dockerfile` still works for any container host.
+- **Frontend**: `cd frontend && vercel deploy --prod`, with the environment variable `NEXT_PUBLIC_API_URL` set to the API's URL.
 
 ---
 
